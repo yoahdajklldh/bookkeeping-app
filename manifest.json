@@ -1,0 +1,24 @@
+{
+  "name": "萌系记账本",
+  "short_name": "记账本",
+  "description": "一个可爱又炫酷的记账应用，记录你的每一笔收入与支出",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#fff5f7",
+  "theme_color": "#ffb7c5",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

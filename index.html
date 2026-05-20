@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#ffb7c5" id="themeColor">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>萌系记账本 ✨</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+    <canvas id="particleCanvas"></canvas>
+    <div class="cursor-glow"></div>
+
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon" id="logoLeft">🐱</span>
+                <h1>萌系记账本</h1>
+                <span class="logo-icon" id="logoRight">💰</span>
+            </div>
+            <p class="subtitle">记录每一笔小可爱 ~</p>
+            <button class="theme-toggle" id="themeToggle" title="切换主题">
+                <span class="theme-icon">🌙</span>
+            </button>
+        </header>
+
+        <div class="summary-cards">
+            <div class="card income-card neon-glow" data-tilt>
+                <div class="card-shine"></div>
+                <div class="card-icon">📈</div>
+                <div class="card-label">本月收入</div>
+                <div class="card-amount" id="monthIncome">¥0.00</div>
+            </div>
+            <div class="card expense-card neon-glow" data-tilt>
+                <div class="card-shine"></div>
+                <div class="card-icon">📉</div>
+                <div class="card-label">本月支出</div>
+                <div class="card-amount" id="monthExpense">¥0.00</div>
+            </div>
+            <div class="card balance-card neon-glow" data-tilt>
+                <div class="card-shine"></div>
+                <div class="card-icon">✨</div>
+                <div class="card-label">本月结余</div>
+                <div class="card-amount" id="monthBalance">¥0.00</div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="form-section card-glass hologram" data-tilt>
+                <div class="scan-line"></div>
+                <h2><span class="section-icon">📝</span> 记一笔</h2>
+                <form id="transactionForm">
+                    <div class="form-row">
+                        <label class="type-toggle">
+                            <input type="radio" name="type" value="expense" checked>
+                            <span class="toggle-btn expense-toggle ripple-btn">支出</span>
+                        </label>
+                        <label class="type-toggle">
+                            <input type="radio" name="type" value="income">
+                            <span class="toggle-btn income-toggle ripple-btn">收入</span>
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label>📅 日期</label>
+                        <input type="date" id="date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>🏷️ 分类</label>
+                        <select id="category" required></select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>💵 金额</label>
+                        <input type="number" id="amount" step="0.01" min="0.01" placeholder="请输入金额" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>💬 备注（可选）</label>
+                        <input type="text" id="note" placeholder="写点什么...">
+                    </div>
+
+                    <button type="submit" class="submit-btn ripple-btn" id="submitBtn">
+                        <span class="btn-glow"></span>
+                        <span class="btn-text">✨ 保存账单</span>
+                    </button>
+                </form>
+            </div>
+
+            <div class="list-section card-glass hologram" data-tilt>
+                <div class="scan-line"></div>
+                <div class="filter-bar">
+                    <h2><span class="section-icon">📋</span> 账单明细</h2>
+                    <div class="filter-actions">
+                        <div class="filters">
+                            <select id="filterYear"></select>
+                            <select id="filterMonth">
+                                <option value="all">全部月份</option>
+                                <option value="1">1月</option>
+                                <option value="2">2月</option>
+                                <option value="3">3月</option>
+                                <option value="4">4月</option>
+                                <option value="5">5月</option>
+                                <option value="6">6月</option>
+                                <option value="7">7月</option>
+                                <option value="8">8月</option>
+                                <option value="9">9月</option>
+                                <option value="10">10月</option>
+                                <option value="11">11月</option>
+                                <option value="12">12月</option>
+                            </select>
+                        </div>
+                        <div class="export-btns">
+                            <button class="icon-btn ripple-btn" id="exportCsvBtn" title="导出 CSV">📊</button>
+                            <button class="icon-btn ripple-btn" id="exportJsonBtn" title="导出 JSON">💾</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="transactionList" class="transaction-list"></div>
+            </div>
+        </div>
+
+        <!-- 图表统计 -->
+        <div class="chart-section card-glass hologram" data-tilt>
+            <div class="scan-line"></div>
+            <h2><span class="section-icon">📊</span> 支出分类统计</h2>
+            <div class="chart-wrapper">
+                <div class="chart-canvas-wrap">
+                    <canvas id="expenseChart" width="280" height="280"></canvas>
+                    <div id="chartCenter" class="chart-center">
+                        <div class="chart-center-label">总支出</div>
+                        <div class="chart-center-value" id="chartTotal">¥0</div>
+                    </div>
+                </div>
+                <div id="chartLegend" class="chart-legend"></div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>Made with <span class="heart">💖</span> 萌系记账本 · 数据本地存储</p>
+        </footer>
+    </div>
+
+    <div class="deco-orb orb-1"></div>
+    <div class="deco-orb orb-2"></div>
+    <div class="deco-orb orb-3"></div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast hidden"></div>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js').catch(() => {});
+        }
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
